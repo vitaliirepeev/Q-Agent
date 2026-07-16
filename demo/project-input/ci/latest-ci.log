@@ -1,0 +1,7 @@
+2026-06-11T02:14:08Z  suite=subscription-callbacks  status=FAILED
+2026-06-11T02:14:08Z  test=test_duplicate_provider_event_sends_one_email
+2026-06-11T02:14:08Z  provider_event_id=evt_demo_4091  deliveries=2
+2026-06-11T02:14:08Z  expected_notification_count=1  actual_notification_count=2
+2026-06-11T02:14:08Z  assertion="duplicate callback produced a second confirmation"
+2026-06-11T02:14:08Z  retry_status=PASSED  note="single callback received on retry"
+

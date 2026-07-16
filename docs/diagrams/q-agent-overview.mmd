@@ -1,0 +1,42 @@
+flowchart LR
+    subgraph INPUTS["Scattered project context"]
+        direction TB
+        I1["Requirements and documentation"]
+        I2["Tickets and acceptance criteria"]
+        I3["Source-code changes"]
+        I4["Existing tests and coverage"]
+        I5["CI/CD results and runtime signals"]
+        I6["Team decisions and product context"]
+    end
+
+    subgraph QA["Q-Agent — AI Quality Engineering"]
+        direction TB
+        Q1["Gather context"] --> Q2["Build understanding"]
+        Q2 --> Q3["Analyze quality risks"]
+        Q3 --> Q4["Generate and review QA work"]
+        Q4 --> Q5["Verify results against evidence"]
+    end
+
+    subgraph OUTPUTS["Verified quality evidence"]
+        direction TB
+        O1["Reviewed acceptance criteria"]
+        O2["Requirement and quality gaps"]
+        O3["Risk-based test scenarios"]
+        O4["Potential defect findings"]
+        O5["Test cases and automation candidates"]
+        O6["Verification and traceability reports"]
+        O7["Unsupported findings rejected"]
+    end
+
+    INPUTS ==> QA ==> OUTPUTS
+    OUTPUTS ==> VALUE["Earlier defects • Consistent coverage • Faster, evidence-based delivery"]
+
+    classDef context fill:#f8fafc,stroke:#94a3b8,color:#334155;
+    classDef agent fill:#1d4ed8,stroke:#1e3a8a,color:#ffffff;
+    classDef evidence fill:#ecfdf5,stroke:#2dd4bf,color:#134e4a;
+    classDef outcome fill:#172554,stroke:#172554,color:#ffffff;
+    class I1,I2,I3,I4,I5,I6 context;
+    class Q1,Q2,Q3,Q4,Q5 agent;
+    class O1,O2,O3,O4,O5,O6,O7 evidence;
+    class VALUE outcome;
+
