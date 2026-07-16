@@ -8,12 +8,27 @@ findings against available evidence.
 
 [Explore the synthetic demonstration](demo/README.md) ·
 [Inspect the demo inputs](demo/project-input/) ·
-[View the evaluation method](demo/evaluation/ground-truth.md)
+[Read the generated results](demo/q-agent-output/README.md) ·
+[View the independent evaluation](demo/evaluation/results.md)
 
 > [!NOTE]
 > This is a public portfolio edition. It demonstrates the problem, observable
 > workflow, safety principles, and output format without publishing proprietary
 > prompts, routing rules, integrations, thresholds, or internal orchestration.
+
+## Demonstrated result
+
+| Measure | Completed run |
+|---|---:|
+| Planted issues detected | **6 / 6** |
+| Ground-truth recall | **100%** |
+| Final release recommendation | **HIGH risk / NO-GO** |
+| Published risk-based test cases | **18** |
+| High-value unit-test candidates | **4** |
+| Unsupported tax defect rejected | **Yes** |
+| Estimated run cost | **$1.824** |
+
+[Open the executive summary →](demo/q-agent-output/01-summary.md)
 
 ## The problem Q-Agent solves
 
@@ -101,9 +116,10 @@ Notification Flow**. The inputs deliberately reproduce the messy reality of QA:
 - a CI signal points to duplicate notifications.
 
 Q-Agent receives only the files in [`demo/project-input/`](demo/project-input/).
-Its results will be published in
-[`demo/q-agent-output/`](demo/q-agent-output/) and compared afterward with an
-independent ground truth.
+The completed reports are published in
+[`demo/q-agent-output/`](demo/q-agent-output/) and scored against an
+[independent ground truth](demo/evaluation/results.md) that was withheld during
+analysis.
 
 ```mermaid
 flowchart LR
@@ -130,9 +146,9 @@ flowchart LR
 | Deliberately planted quality problems | The process used to discover and evaluate them |
 | Fictional customer and subscription data | The generated artifacts committed after the run |
 
-No expected findings are included in the context supplied to Q-Agent. Demo
-metrics will be added only after the real pipeline run; this repository does not
-claim fabricated results.
+No expected findings were included in the context supplied to Q-Agent. The
+published metrics come from the completed run; no placeholder findings or
+fabricated success measures are used.
 
 ## Engineering focus
 
@@ -148,8 +164,8 @@ resumability, budget control, and human review gates.
 ├── README.md                    # Product and portfolio overview
 ├── demo/
 │   ├── project-input/           # Synthetic evidence supplied to Q-Agent
-│   ├── q-agent-output/          # Real generated reports will be published here
-│   └── evaluation/              # Ground truth used only after execution
+│   ├── q-agent-output/          # Completed, sanitized QA reports and metrics
+│   └── evaluation/              # Withheld ground truth and scored results
 └── docs/diagrams/               # Editable diagram sources
 ```
 

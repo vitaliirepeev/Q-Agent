@@ -30,3 +30,4 @@ After the real run, each row will be scored as:
 - **Severity appropriate:** prioritization matched likely impact.
 - **Traceable:** the output cited the relevant source material.
 
+The completed scoring is published in [`results.md`](results.md).

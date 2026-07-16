@@ -38,6 +38,22 @@ staged prompt that tells the system what to find.
 
 ## Publication status
 
-The synthetic evidence package is ready. Generated output and measured results
-will be committed after it is processed by the real Q-Agent pipeline.
+**Completed successfully.** Q-Agent processed the self-contained evidence,
+produced a HIGH-risk / NO-GO recommendation, detected all six planted issues,
+generated reviewed test coverage, and rejected unsupported tax speculation.
 
+| Result | Value |
+|---|---:|
+| Known issues detected | **6 / 6** |
+| Ground-truth recall | **100%** |
+| Published risk-based tests | **18** |
+| Unit-test candidates | **4** |
+| Estimated run cost | **$1.824** |
+
+- [Read the generated QA artifacts](q-agent-output/README.md)
+- [Open the executive summary](q-agent-output/01-summary.md)
+- [Review the independent evaluation](evaluation/results.md)
+
+The public artifacts were sanitized for portfolio use: personal paths,
+unrelated environment information, archive metadata, and experimental voice
+styling were removed without changing the accepted evidence or conclusions.

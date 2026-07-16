@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "scenario": "SUB-142 subscription upgrade, refund, and notification flow",
+  "run_type": "self-contained synthetic evidence analysis",
+  "final_risk": "HIGH",
+  "release_recommendation": "NO-GO",
+  "ground_truth": {
+    "known_issues": 6,
+    "detected": 6,
+    "verified": 6,
+    "recall_percent": 100,
+    "unsupported_tax_defect_rejected": true
+  },
+  "published_outputs": {
+    "risk_based_test_cases": 18,
+    "unit_test_candidates": 4,
+    "accepted_critical_findings": 1,
+    "accepted_high_findings": 2
+  },
+  "measured_usage": {
+    "output_tokens": 121600,
+    "total_tokens": 2998931,
+    "estimated_cost_usd": 1.824,
+    "pricing_basis_usd_per_million_output_tokens": 15
+  },
+  "current_safety_configuration": {
+    "default_output_token_limit": 130000,
+    "human_merge_gate": true,
+    "automatic_merge": false
+  },
+  "publication": {
+    "personal_paths_removed": true,
+    "company_data_included": false,
+    "credentials_included": false,
+    "apple_archive_metadata_removed": true,
+    "unsupported_transport_authentication_claim_excluded": true
+  }
+}
