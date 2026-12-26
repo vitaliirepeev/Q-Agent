@@ -48,7 +48,7 @@ generated reviewed test coverage, and rejected unsupported tax speculation.
 | Ground-truth recall | **100%** |
 | Published risk-based tests | **18** |
 | Unit-test candidates | **4** |
-| Estimated run cost | **$1.824** |
+| Output-token cost (input and cached tokens not included) | **$1.82** |
 
 - [Read the generated QA artifacts](q-agent-output/README.md)
 - [Open the executive summary](q-agent-output/01-summary.md)
