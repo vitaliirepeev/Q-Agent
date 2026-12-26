@@ -2,33 +2,60 @@
 
 > **From fragmented project context to verified quality evidence.**
 
-Q-Agent is a multi-agent quality engineering system that collects scattered
-product knowledge, identifies gaps and risks, produces QA work, and verifies its
-findings against available evidence.
+Q-Agent is a multi-agent QA pipeline I designed and built. It reads the ticket,
+the code change, the existing tests, and the team's decisions, then produces
+risks, test cases, and automated tests, and checks its own findings before
+reporting them.
 
-[Explore the synthetic demonstration](demo/README.md) ·
-[Inspect the demo inputs](demo/project-input/) ·
-[Read the generated results](demo/q-agent-output/README.md) ·
-[View the independent evaluation](demo/evaluation/results.md)
+**In its first week of regular use, across 10 product features, it surfaced 10
+confirmed defects, five of them in previously untested paths.**
+
+**Start here:** [the report from a sample run](demo/q-agent-output/01-summary.md)
+(2-minute read) · [the inputs it was given](demo/project-input/) ·
+[how the result was scored](demo/evaluation/results.md)
 
 > [!NOTE]
-> This is a public portfolio edition. It demonstrates the problem, observable
-> workflow, safety principles, and output format without publishing proprietary
-> prompts, routing rules, integrations, thresholds, or internal orchestration.
+> The sample is a July 2026 run on fictional data. The working version does
+> more, see [Sample and working version](#sample-and-working-version).
+> Its source, prompts, and integrations are not public.
 
-## Demonstrated result
+## Sample run result
 
 | Measure | Completed run |
 |---|---:|
 | Planted issues detected | **6 / 6** |
-| Ground-truth recall | **100%** |
 | Final release recommendation | **HIGH risk / NO-GO** |
 | Published risk-based test cases | **18** |
 | High-value unit-test candidates | **4** |
 | Unsupported tax defect rejected | **Yes** |
-| Estimated run cost | **$1.824** |
+| Output-token cost (input and cached tokens not included) | **$1.82** |
 
-[Open the executive summary →](demo/q-agent-output/01-summary.md)
+This is one small synthetic scenario. It shows how the system works; it is not a
+benchmark.
+
+**One finding from the run:** a payment callback received an event ID but never
+checked it, so a repeated delivery wrote a second ledger entry and sent a second
+email. CI had failed on this once and then passed on retry, because the retry
+delivered the callback only once. Q-Agent connected the failed run to the code
+and did not accept the green retry as proof.
+
+## Sample and working version
+
+| Area | Public sample (July 2026) | Working version (December 2026) |
+|---|---|---|
+| Scope | Analysis and test design | Also runs API test cases in a test environment and checks open findings there |
+| Agents | 24 agents took part in the run | 75 specialized agent definitions; each run uses only the ones it needs |
+| Automated tests | Lists candidates | Writes pytest tests, runs them, repairs failures with a retry limit, and opens a merge request |
+| Test review | Reviews test cases | Also breaks the tested behavior on purpose to see whether a test fails |
+| Findings | Checked against documents and code | A flaw in the code is kept separate from proof that a user can reach it |
+| Untested work | Listed as a gap | Too many untested cases, or one on a money or access path, make the run incomplete |
+| Unattended runs | None | Scheduled test review in a sandbox, with pushes, outbound network, and credential files blocked for the agents |
+
+Nothing is merged automatically. A person reviews every change.
+
+**The main lesson:** reading code produces many plausible findings, and a large
+share of them do not turn out to be defects that users can hit. Running the
+product and proving each claim matters more than adding another agent.
 
 ## The problem Q-Agent solves
 
@@ -150,12 +177,16 @@ No expected findings were included in the context supplied to Q-Agent. The
 published metrics come from the completed run; no placeholder findings or
 fabricated success measures are used.
 
-## Engineering focus
+## How it is built
 
-Q-Agent explores how to make multi-agent systems useful in a real engineering
-workflow—not just impressive in a prototype. The project focuses on context
-synthesis, specialist collaboration, verifiable outputs, safe tool use,
-resumability, budget control, and human review gates.
+- **Orchestration:** deterministic JavaScript workflows running in Claude Code.
+  Code decides the order, retries, and limits; agents do the judgment work.
+- **Agents:** each has one job, its own instructions, and most return a structured
+  result that the workflow can check.
+- **Plain scripts where possible:** collecting tickets and code changes is done
+  by scripts, so facts do not depend on a model's reading of them.
+- **Tests for the orchestrator itself:** the workflow code has its own automated
+  test suite.
 
 ## Repository map
 
