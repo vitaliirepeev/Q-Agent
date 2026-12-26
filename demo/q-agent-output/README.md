@@ -17,7 +17,7 @@ generated QA work, and verified its own conclusions.
 | High-value unit-test candidates | **4** |
 | Unsupported tax defect rejected | **Yes** |
 | Measured output tokens | **121,600** |
-| Estimated model cost | **$1.824** |
+| Output-token cost (input and cached tokens not included) | **$1.82** |
 
 ## Published artifacts
 
